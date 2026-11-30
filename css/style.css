@@ -647,6 +647,26 @@ a { color: inherit; }
 }
 .site-footer .logo { display: inline-block; margin-bottom: 8px; color: var(--sumi); }
 .site-footer p { margin: 0; }
+.site-footer__link { display: inline-block; margin-top: 8px; color: var(--usuzumi); }
+
+/* フォーム下のプライバシーポリシーの案内 */
+.form__privacy { margin: 0; font-size: 0.875rem; color: var(--usuzumi); }
+.form__privacy a { color: var(--terracotta-dark); }
+
+/* ---------- プライバシーポリシー ---------- */
+.legal { max-width: 720px; }
+.legal p { margin: 0 0 16px; }
+.legal__head {
+  margin: 40px 0 12px;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.legal__list { margin: 0 0 16px; padding-left: 1.25em; }
+.legal__list li { margin-bottom: 8px; }
+.legal a { color: var(--terracotta-dark); }
+.legal__date { margin-top: 40px; color: var(--usuzumi); font-size: 0.875rem; }
+.legal__back { color: var(--sumi); font-size: 0.9375rem; }
 
 /* =========================================================
    768px〜 タブレット
