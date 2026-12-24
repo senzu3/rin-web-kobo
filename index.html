@@ -13,14 +13,50 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://senzu3.github.io/rin-web-kobo/">
+  <meta name="theme-color" content="#F6F2EA">
   <link rel="icon" href="assets/images/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- 検索エンジン向けの情報（画面には表示されない） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://senzu3.github.io/rin-web-kobo/#organization",
+        "name": "凜Web工房",
+        "url": "https://senzu3.github.io/rin-web-kobo/",
+        "logo": "https://senzu3.github.io/rin-web-kobo/assets/images/apple-touch-icon.png",
+        "description": "飲食店・美容室・習いごとの教室など、街のお店や教室のホームページを制作しています。",
+        "founder": { "@type": "Person", "name": "中川翔士", "jobTitle": "Webデザイナー" },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "url": "https://lin.ee/yTte9gOx",
+          "availableLanguage": "ja"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://senzu3.github.io/rin-web-kobo/#website",
+        "name": "凜Web工房",
+        "url": "https://senzu3.github.io/rin-web-kobo/",
+        "inLanguage": "ja",
+        "publisher": { "@id": "https://senzu3.github.io/rin-web-kobo/#organization" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+
+  <a class="skip" href="#top">本文へ移動</a>
 
   <!-- LINEアイコン（ボタンで使い回す） -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -87,10 +123,44 @@
     <section id="works" class="section" aria-labelledby="works-title">
       <div class="container">
         <h2 id="works-title" class="section-title">制作実績</h2>
-        <p class="section-lead">画像を押すと、実際のサイトが新しいタブで開きます。スマホでもぜひ触ってみてください。</p>
+        <p class="section-lead" id="works-lead" data-live-text="店名を選ぶと、実際のサイトをこの場で触れます。スマホでもぜひ試してみてください。">画像を押すと、実際のサイトが新しいタブで開きます。スマホでもぜひ触ってみてください。</p>
+
+        <!-- 作品を選ぶボタン（main.js が動くときだけ表示。動かないときは4作品がそのまま並ぶ） -->
+        <div class="picker" role="tablist" aria-label="作品を選ぶ" hidden>
+          <button class="picker__tab" id="tab-kyonan" type="button" role="tab" aria-controls="work-kyonan" aria-selected="true">
+            <span class="picker__name">境南浴場</span><span class="picker__type">銭湯</span>
+          </button>
+          <button class="picker__tab" id="tab-kohaku" type="button" role="tab" aria-controls="work-kohaku" aria-selected="false" tabindex="-1">
+            <span class="picker__name">琥珀</span><span class="picker__type">ウイスキーバー</span>
+          </button>
+          <button class="picker__tab" id="tab-luna" type="button" role="tab" aria-controls="work-luna" aria-selected="false" tabindex="-1">
+            <span class="picker__name">LUNA</span><span class="picker__type">美容室</span>
+          </button>
+          <button class="picker__tab" id="tab-yorimichi" type="button" role="tab" aria-controls="work-yorimichi" aria-selected="false" tabindex="-1">
+            <span class="picker__name">よりみち旅行社</span><span class="picker__type">旅行会社</span>
+          </button>
+        </div>
+
+        <!-- その場で触れるプレビュー（選んだ作品の欄に main.js が差し込む） -->
+        <template id="viewer-template">
+          <div class="viewer" data-device="phone">
+            <fieldset class="seg viewer__device">
+              <legend class="visually-hidden">プレビューの画面</legend>
+              <label><input type="radio" name="device" value="phone" checked><span>スマホ</span></label>
+              <label><input type="radio" name="device" value="pc"><span>PC</span></label>
+            </fieldset>
+            <div class="viewer__stage">
+              <div class="viewer__frame">
+                <img class="viewer__poster" src="data:," alt="">
+                <button class="viewer__start" type="button"><span>触ってみる</span></button>
+              </div>
+            </div>
+            <p class="viewer__status" role="status"></p>
+          </div>
+        </template>
 
         <ul class="works-list">
-          <li>
+          <li id="work-kyonan" data-poster-phone="assets/images/work-kyonan-sp.webp">
             <article class="work">
               <a class="work__visual" href="works/kyonan-yokujo.html" target="_blank" rel="noopener">
                 <img src="assets/images/work-kyonan.webp" alt="境南浴場のサイトのトップ画面" width="1200" height="750" loading="lazy">
@@ -104,7 +174,7 @@
               </div>
             </article>
           </li>
-          <li>
+          <li id="work-kohaku" data-poster-phone="assets/images/work-kohaku-sp.webp">
             <article class="work">
               <a class="work__visual" href="works/kohaku.html" target="_blank" rel="noopener">
                 <img src="assets/images/work-kohaku.webp" alt="ウイスキーバー琥珀のサイトのトップ画面" width="1200" height="750" loading="lazy">
@@ -118,7 +188,7 @@
               </div>
             </article>
           </li>
-          <li>
+          <li id="work-luna" data-poster-phone="assets/images/work-luna-sp.webp">
             <article class="work">
               <a class="work__visual" href="works/luna.html" target="_blank" rel="noopener">
                 <img src="assets/images/work-luna.webp" alt="美容室LUNAのサイトのトップ画面" width="1200" height="750" loading="lazy">
@@ -132,7 +202,7 @@
               </div>
             </article>
           </li>
-          <li>
+          <li id="work-yorimichi">
             <article class="work">
               <a class="work__visual" href="https://senzu3.github.io/yorimichi-travel/" target="_blank" rel="noopener">
                 <img src="assets/images/work-yorimichi.webp" alt="よりみち旅行社のサイトのトップ画面" width="1200" height="750" loading="lazy">
@@ -179,8 +249,36 @@
         <h2 id="price-title" class="section-title">料金の目安</h2>
         <p class="section-lead">お店の規模やご希望に合わせて調整します。まずはお気軽にご相談ください。いまは制作実績を増やすため、モニター価格でお引き受けしています。</p>
 
+        <!-- プラン診断（main.js が動くときだけ表示。金額は下の料金表から読み取る） -->
+        <div class="checker" role="group" aria-labelledby="checker-title" hidden>
+          <div class="checker__questions">
+            <h3 id="checker-title" class="checker__title">どのプランが合うか、2つの質問で確かめる</h3>
+            <fieldset class="checker__group">
+              <legend class="checker__legend">ホームページに載せたいものは？</legend>
+              <label class="choice"><input type="radio" name="need" value="light"><span>営業時間、地図、SNSのリンク</span></label>
+              <label class="choice"><input type="radio" name="need" value="standard"><span>メニューや料金表、予約の案内も</span></label>
+              <label class="choice"><input type="radio" name="need" value="unsure"><span>まだ決めていない</span></label>
+            </fieldset>
+            <fieldset class="checker__group">
+              <legend class="checker__legend">公開したあとの更新は？</legend>
+              <label class="choice"><input type="radio" name="update" value="self"><span>自分で更新したい</span></label>
+              <label class="choice"><input type="radio" name="update" value="support"><span>任せたい</span></label>
+              <label class="choice"><input type="radio" name="update" value="unsure"><span>まだ決めていない</span></label>
+            </fieldset>
+          </div>
+          <div class="checker__result" role="status">
+            <p class="checker__empty">両方選ぶと、合うプランと料金の目安がここに出ます。</p>
+            <div class="checker__answer" hidden>
+              <p class="checker__plan"></p>
+              <dl class="checker__rows"></dl>
+              <p class="checker__note">ドメイン・サーバー代は別途かかります。モニター価格の条件は、料金表の下をご覧ください。</p>
+              <button class="btn btn--ghost checker__send" type="button">この内容をフォームに入れる</button>
+            </div>
+          </div>
+        </div>
+
         <div class="plans">
-          <article class="plan">
+          <article class="plan" data-plan="light">
             <h3 class="plan__name">ライト</h3>
             <p class="plan__for">まずは1ページから始めたいお店に</p>
             <p class="plan__regular">通常価格 50,000円</p>
@@ -192,7 +290,7 @@
               <li>公開までのサポート</li>
             </ul>
           </article>
-          <article class="plan plan--featured">
+          <article class="plan plan--featured" data-plan="standard">
             <h3 class="plan__name">スタンダード</h3>
             <p class="plan__for">メニューや予約まで載せたいお店に</p>
             <p class="plan__regular">通常価格 150,000円</p>
@@ -204,7 +302,7 @@
               <li>写真選びのアドバイス</li>
             </ul>
           </article>
-          <article class="plan">
+          <article class="plan" data-plan="support">
             <h3 class="plan__name">更新サポート</h3>
             <p class="plan__for">公開後も任せたいお店に</p>
             <p class="plan__price">5,000円<small>／月（税込）</small></p>
@@ -319,11 +417,12 @@
           </div>
 
           <div class="contact__form">
-            <h3 class="form-title">フォームで問い合わせる</h3>
+            <h3 class="form-title" id="form-title" tabindex="-1">フォームで問い合わせる</h3>
             <form class="form" action="https://formspree.io/f/moejabqg" method="POST">
               <div class="form__field">
                 <label class="form__label" for="name">お名前<span class="form__required">必須</span></label>
-                <input class="form__input" id="name" name="name" type="text" autocomplete="name" required>
+                <input class="form__input" id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+                <p class="form__error" id="name-error" aria-live="polite"></p>
               </div>
               <div class="form__field">
                 <label class="form__label" for="shop">店名</label>
@@ -331,15 +430,24 @@
               </div>
               <div class="form__field">
                 <label class="form__label" for="email">メールアドレス<span class="form__required">必須</span></label>
-                <input class="form__input" id="email" name="email" type="email" autocomplete="email" required>
+                <input class="form__input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                <p class="form__error" id="email-error" aria-live="polite"></p>
               </div>
               <div class="form__field">
                 <label class="form__label" for="message">ご相談内容<span class="form__required">必須</span></label>
-                <textarea class="form__textarea" id="message" name="message" required placeholder="例：カフェのホームページを新しく作りたいです。"></textarea>
+                <p class="form__filled" id="message-filled" hidden>プラン診断の結果を入れました。続けてご相談内容をお書きください。</p>
+                <textarea class="form__textarea" id="message" name="message" required aria-describedby="message-error" placeholder="例：カフェのホームページを新しく作りたいです。"></textarea>
+                <p class="form__error" id="message-error" aria-live="polite"></p>
               </div>
               <button class="btn btn--primary form__submit" type="submit">送信する</button>
+              <p class="form__failure" role="alert"></p>
               <p class="form__privacy">お預かりした情報の扱いは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
             </form>
+            <!-- 送信が終わったら、フォームの代わりに表示する -->
+            <div class="form-done" tabindex="-1" hidden>
+              <p class="form-done__title">送信しました</p>
+              <p class="form-done__text">お問い合わせありがとうございます。<span class="form-done__email"></span> 宛てにお返事します。</p>
+            </div>
           </div>
         </div>
       </div>
